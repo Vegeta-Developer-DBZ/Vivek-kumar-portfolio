@@ -159,6 +159,37 @@
       );
     }
 
+  function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-grid">
+        <div>
+          <h4 className="grad">{PROFILE.name}</h4>
+          <p>{FOOTER.about}</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          {PAGES.map(n => <a key={n} href={"#" + n}>{n[0].toUpperCase() + n.slice(1)}</a>)}
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>✉️ {PROFILE.email}</p>
+          <p>📞 {FOOTER.phone}</p>
+          <p>📍 {FOOTER.address}</p>
+        </div>
+        <div>
+          <h4>Follow Me</h4>
+          {FOOTER.socials.map(s => <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</span>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+  );
+}
+    
     function App() {
       const getPage = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
       const [page, setPage] = useState(getPage());
@@ -183,7 +214,6 @@
             </div>
           </nav>
           <main key={page}>{view}</main>
-          <footer>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</footer>
         </>
       );
     }
