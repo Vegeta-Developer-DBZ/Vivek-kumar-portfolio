@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIVEK KUMAR | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <script src="images.js"></script>
+  <script src="data.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const PAGES = ["home", "about", "projects", "skills", "contact"];
+
+    // Hero banner with typing effect
+    function Hero() {
+      const [text, setText] = useState("");
+      const [i, setI] = useState(0);
+      const [del, setDel] = useState(false);
+      useEffect(() => {
+        const word = PROFILE.roles[i % PROFILE.roles.length];
+        const t = setTimeout(() => {
+          if (!del) { setText(word.slice(0, text.length + 1)); if (text === word) setDel(true); }
+          else { setText(word.slice(0, text.length - 1)); if (text === "") { setDel(false); setI(i + 1); } }
+        }, del ? 50 : text === word ? 1200 : 100);
+        return () => clearTimeout(t);
+      }, [text, del, i]);
+      return (
+        <header className="hero">
+          <div className="reveal">
+            <p>Hello, I'm</p>
+            <h1>{PROFILE.name}</h1>
+            <h2>{text}<span className="cursor">|</span></h2>
+            <p>{PROFILE.tagline}</p>
+            <a className="btn" href="#projects">View My Work</a>
+            <a className="btn ghost" href="#contact">Contact Me</a>
+          </div>
+          <img src={PROFILE.hero} alt="Developer illustration" />
+        </header>
+      );
+    }
+
+    // Text + media section
+    function TextMedia({ reverse }) {
+      return (
+        <section className="block">
+          <div className={"tm reveal" + (reverse ? " rev" : "")}>
+            <img src={PROFILE.photo} alt={PROFILE.name} />
+            <div>
+              <h3>About <span className="grad">{PROFILE.name}</span></h3>
+              {PROFILE.about.map((t, k) => <p key={k}>{t}</p>)}
+              <div className="info"><span>📍 {PROFILE.location}</span><span>✉️ {PROFILE.email}</span></div>
+              <a className="btn" style={{ background: "var(--a)", borderColor: "var(--a)", color: "#fff" }} href="#contact">Let's Talk</a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Counter({ to }) {
+      const [n, setN] = useState(0);
+      useEffect(() => {
+        let c = 0; const step = Math.max(1, Math.ceil(to / 40));
+        const t = setInterval(() => { c += step; if (c >= to) { c = to; clearInterval(t); } setN(c); }, 40);
+        return () => clearInterval(t);
+      }, [to]);
+      return <b className="grad">{n}+</b>;
+    }
+
+    function Home() {
+      return (
+        <>
+          <Hero />
+          <TextMedia />
+          <section className="block" style={{ paddingTop: 0 }}>
+            <div className="stats">
+              {STATS.map(s => <div className="stat" key={s.label}><Counter to={s.value} /><p>{s.label}</p></div>)}
+            </div>
+          </section>
+        </>
+      );
+    }
+
+    function About() {
+      return (<><TextMedia reverse /><Skills /></>);
+    }
+
+    function Projects() {
+      const [filter, setFilter] = useState("All");
+      const cats = ["All", ...new Set(PROJECTS.map(p => p.category))];
+      const shown = PROJECTS.filter(p => filter === "All" || p.category === filter);
+      return (
+        <section className="block">
+          <h2 className="title">My <span className="grad">Projects</span></h2>
+          <div className="filters">
+            {cats.map(c => <button key={c} className={filter === c ? "on" : ""} onClick={() => setFilter(c)}>{c}</button>)}
+          </div>
+          <div className="grid">
+            {shown.map(p => (
+              <div className="card reveal" key={p.title}>
+                <div className="pic"><img src={p.img} alt={p.title} /></div>
+                <div className="body"><h3>{p.title}</h3><p>{p.desc}</p><span className="tag">{p.category}</span></div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    // Skills with animated hover effect
+    function Skills() {
+      const [go, setGo] = useState(false);
+      useEffect(() => { const t = setTimeout(() => setGo(true), 150); return () => clearTimeout(t); }, []);
+      return (
+        <section className="block">
+          <h2 className="title">My <span className="grad">Skills</span></h2>
+          <div className="grid">
+            {SKILLS.map(s => (
+              <div className="skill reveal" key={s.name}>
+                <div className="icon">{s.icon}</div>
+                <h3>{s.name}</h3>
+                <p>{s.note}</p>
+                <div className="bar"><div style={{ width: go ? s.level + "%" : 0 }}></div></div>
+                <p style={{ textAlign: "right", fontSize: ".85rem" }}>{s.level}%</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    function Contact() {
+      const [form, setForm] = useState({ name: "", email: "", message: "" });
+      const [msg, setMsg] = useState({ text: "", ok: false });
+      const change = e => setForm({ ...form, [e.target.name]: e.target.value });
+      const submit = e => {
+        e.preventDefault();
+        if (form.message.trim().length < 10) return setMsg({ text: "Please write at least 10 characters.", ok: false });
+        setMsg({ text: "Thanks " + form.name + "! (Demo only: message not really sent.)", ok: true });
+        setForm({ name: "", email: "", message: "" });
+      };
+      return (
+        <section className="block">
+          <h2 className="title">Contact <span className="grad">Me</span></h2>
+          <form onSubmit={submit} className="reveal">
+            <input name="name" placeholder="Your name" value={form.name} onChange={change} required />
+            <input name="email" type="email" placeholder="Your email" value={form.email} onChange={change} required />
+            <textarea name="message" rows="5" placeholder="Your message" value={form.message} onChange={change} required />
+            <button className="btn" type="submit">Send Message</button>
+            <p className={msg.ok ? "ok" : "error"}>{msg.text}</p>
+          </form>
+        </section>
+      );
+    }
+
+    function App() {
+      const getPage = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+      const [page, setPage] = useState(getPage());
+      const [dark, setDark] = useState(localStorage.getItem("dark") === "1");
+      useEffect(() => {
+        const f = () => { setPage(getPage()); window.scrollTo(0, 0); };
+        window.addEventListener("hashchange", f);
+        return () => window.removeEventListener("hashchange", f);
+      }, []);
+      useEffect(() => {
+        document.body.classList.toggle("dark", dark);
+        localStorage.setItem("dark", dark ? "1" : "0");
+      }, [dark]);
+      const view = { home: <Home />, about: <About />, projects: <Projects />, skills: <Skills />, contact: <Contact /> }[page];
+      return (
+        <>
+          <nav>
+            <span className="logo grad">{PROFILE.name}</span>
+            <div>
+              {PAGES.map(n => <a key={n} href={"#" + n} className={page === n ? "active" : ""}>{n[0].toUpperCase() + n.slice(1)}</a>)}
+              <button onClick={() => setDark(!dark)}>{dark ? "☀️ Light" : "🌙 Dark"}</button>
+            </div>
+          </nav>
+          <main key={page}>{view}</main>
+          <footer>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</footer>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
