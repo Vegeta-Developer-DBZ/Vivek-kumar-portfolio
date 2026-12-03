@@ -74,6 +74,8 @@ nav a {
     padding-bottom: 4px;
 }
 
+nav a.logo { border-bottom: none; text-decoration: none; margin-right: 0; }
+
 nav a.active,
 nav a:hover {
     color: var(--a);
