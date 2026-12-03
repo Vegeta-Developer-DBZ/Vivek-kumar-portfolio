@@ -38,6 +38,7 @@ const SKILLS = [
   { name: "Responsive Design", icon: "Rs", level: 85, note: "Looks great on any screen" }
 ];
 
+// Footer details: replace the dummy text below with your real details.
 const FOOTER = {
   about: "Web developer who loves building clean, modern and fast websites.",
   phone: "+91 00000 00000",
