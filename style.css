@@ -11,6 +11,7 @@ nav { display: flex; justify-content: space-between; align-items: center; flex-w
 nav a { color: var(--muted); text-decoration: none; margin-right: 18px; font-weight: 500; padding-bottom: 4px; }
 nav a.active, nav a:hover { color: var(--a); border-bottom: 2px solid var(--a); }
 nav button { background: var(--bg); border: 1px solid var(--line); color: var(--text); border-radius: 20px; padding: 5px 14px; cursor: pointer; }
+nav a.logo { border-bottom: none; text-decoration: none; margin-right: 0; }
 
 .hero { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 30px; padding: 70px 6%; background: linear-gradient(135deg, #1e1b4b, #312e81 55%, #0e7490); color: #fff; }
 .hero > div { flex: 1 1 320px; }
@@ -72,3 +73,4 @@ form .btn { background: var(--a); border-color: var(--a); color: #fff; margin: 0
 .reveal { animation: up .7s both; }
 @keyframes up { from { opacity: 0; transform: translateY(30px); } }
 footer { text-align: center; padding: 26px; background: var(--card); color: var(--muted); font-size: .9rem; }
+
