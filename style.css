@@ -74,7 +74,6 @@ nav a {
     padding-bottom: 4px;
 }
 
-nav a.logo { border-bottom: none; text-decoration: none; margin-right: 0; }
 
 nav a.active,
 nav a:hover {
@@ -506,3 +505,6 @@ footer {
     color: #67e8f9;
     text-decoration: none;
 }
+
+nav a.logo { border-bottom: none; text-decoration: none; margin-right: 0; }
+
