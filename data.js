@@ -37,3 +37,15 @@ const SKILLS = [
   { name: "Git & GitHub", icon: "Gt", level: 65, note: "Version control, hosting" },
   { name: "Responsive Design", icon: "Rs", level: 85, note: "Looks great on any screen" }
 ];
+
+const FOOTER = {
+  about: "Web developer who loves building clean, modern and fast websites.",
+  phone: "+91 00000 00000",
+  address: "Your City, India",
+  socials: [
+    { name: "GitHub", url: "https://github.com/your-username" },
+    { name: "LinkedIn", url: "https://linkedin.com/in/your-username" },
+    { name: "Instagram", url: "https://instagram.com/your-username" },
+    { name: "Twitter", url: "https://twitter.com/your-username" }
+  ]
+};
