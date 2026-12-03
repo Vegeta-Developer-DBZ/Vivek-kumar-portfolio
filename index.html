@@ -176,7 +176,7 @@
       return (
         <>
           <nav>
-            <span className="logo grad">{PROFILE.name}</span>
+            <a href="#home" className="logo grad">{PROFILE.name}</a>
             <div>
               {PAGES.map(n => <a key={n} href={"#" + n} className={page === n ? "active" : ""}>{n[0].toUpperCase() + n.slice(1)}</a>)}
               <button onClick={() => setDark(!dark)}>{dark ? "☀️ Light" : "🌙 Dark"}</button>
