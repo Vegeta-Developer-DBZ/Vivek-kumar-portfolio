@@ -604,3 +604,39 @@ nav a.logo { border-bottom: none; text-decoration: none; margin-right: 0; }
   border-color: #fff;
   color: var(--a);
 }
+
+
+.burger {
+  display: none;
+  padding: 6px 12px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .burger {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 10px;
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  nav .menu a {
+    margin-right: 0;
+    padding: 10px 4px;
+  }
+
+  .menu .theme {
+    align-self: flex-start;
+    margin-top: 10px;
+  }
+}
