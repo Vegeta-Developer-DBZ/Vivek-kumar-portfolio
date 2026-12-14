@@ -9,7 +9,7 @@ const PROFILE = {
     "Hi, I'm Vivek Kumar, a passionate web developer who loves turning ideas into real websites.",
     "I work with HTML, CSS, JavaScript and React, and I am always learning something new. I care about clean code, simple design and great user experience."
   ],
-  email: "vivek@example.com",
+  email: "kumarvivek18951@gmail.com",
   location: "India"
 };
 
