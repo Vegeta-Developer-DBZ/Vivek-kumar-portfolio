@@ -270,6 +270,7 @@ function CTA() {
       const getPage = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
       const [page, setPage] = useState(getPage());
       const [dark, setDark] = useState(localStorage.getItem("dark") === "1");
+      const [menu, setMenu] = useState(false);
       useEffect(() => {
         const f = () => { setPage(getPage()); window.scrollTo(0, 0); };
         window.addEventListener("hashchange", f);
@@ -283,11 +284,18 @@ function CTA() {
       return (
         <>
           <nav>
-            <a href="#home" className="logo grad">{PROFILE.name}</a>
-            <div>
-              {PAGES.map(n => <a key={n} href={"#" + n} className={page === n ? "active" : ""}>{n[0].toUpperCase() + n.slice(1)}</a>)}
-              <button onClick={() => setDark(!dark)}>{dark ? "☀️ Light" : "🌙 Dark"}</button>
-            </div>
+             <span className="logo grad">{PROFILE.name}</span>
+  <button className="burger" onClick={() => setMenu(!menu)} aria-label="Toggle menu">
+    {menu ? "✕" : "☰"}
+  </button>
+  <div className={"menu" + (menu ? " open" : "")}>
+    {PAGES.map(n => (
+      <a key={n} href={"#" + n} className={page === n ? "active" : ""} onClick={() => setMenu(false)}>
+        {n[0].toUpperCase() + n.slice(1)}
+      </a>
+    ))}
+    <button className="theme" onClick={() => setDark(!dark)}>{dark ? "☀️ Light" : "🌙 Dark"}</button>
+  </div>
           </nav>
           <main key={page}>{view}</main>
           <Footer />
