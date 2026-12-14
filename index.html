@@ -84,6 +84,11 @@
               {STATS.map(s => <div className="stat" key={s.label}><Counter to={s.value} /><p>{s.label}</p></div>)}
             </div>
           </section>
+
+          <TechStack />
+          <Featured />
+          <Faq />
+          <CTA />
         </>
       );
     }
@@ -192,6 +197,75 @@
       );
     }
 
+  function TechStack() {
+  const items = [...TECH, ...TECH];
+  return (
+    <section className="block">
+      <h2 className="title">Tech I <span className="grad">Use</span></h2>
+      <div className="marquee">
+        <div className="marquee-track">
+          {items.map((t, k) => <span className="chip" key={k}>{t}</span>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Featured() {
+  return (
+    <section className="block">
+      <h2 className="title">Featured <span className="grad">Projects</span></h2>
+      <div className="grid">
+        {PROJECTS.slice(0, 3).map(p => (
+          <div className="card reveal" key={p.title}>
+            <div className="pic"><img src={p.img} alt={p.title} /></div>
+            <div className="body">
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+              <span className="tag">{p.category}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ textAlign: "center" }}>
+        <a className="btn" style={{ background: "var(--a)", borderColor: "var(--a)", color: "#fff", margin: "30px 0 0" }} href="#projects">See All Projects</a>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section className="block">
+      <h2 className="title">Frequently Asked <span className="grad">Questions</span></h2>
+      <div className="faq">
+        {FAQS.map((f, k) => (
+          <div className={"faq-item" + (open === k ? " open" : "")} key={f.q}>
+            <button onClick={() => setOpen(open === k ? -1 : k)}>
+              {f.q}<span>{open === k ? "−" : "+"}</span>
+            </button>
+            {open === k && <p>{f.a}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CTA() {
+  return (
+    <section className="block">
+      <div className="cta reveal">
+        <h2>Have a project in mind?</h2>
+        <p>Let's build something great together.</p>
+        <a className="btn" href="#contact">Hire Me</a>
+      </div>
+    </section>
+  );
+}
+
+    
     function App() {
       const getPage = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
       const [page, setPage] = useState(getPage());
