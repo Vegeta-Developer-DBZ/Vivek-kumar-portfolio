@@ -14,10 +14,12 @@ const PROFILE = {
 };
 
 const STATS = [
-  { label: "Projects", value: 12 },
+  { label: "Projects", value: 30 },
   { label: "Technologies", value: 6 },
-  { label: "Months Learning", value: 18 },
-  { label: "Happy Clients", value: 5 }
+  { label: "Years Learning", value: 5 },
+  { label: "International Clients", value: 5 },
+  { label: "Year Experience", value: 2 },
+  { label: "Happy Clients", value: 10 }
 ];
 
 const PROJECTS = [
