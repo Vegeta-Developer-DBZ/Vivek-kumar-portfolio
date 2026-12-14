@@ -52,3 +52,16 @@ const FOOTER = {
     { name: "Twitter", url: "https://twitter.com/your-username" }
   ]
 };
+
+
+const TECH = [
+  "HTML5", "CSS3", "JavaScript", "React", "Git", "GitHub",
+  "Responsive Design", "VS Code", "Figma"
+];
+
+const FAQS = [
+  { q: "Are you available for freelance work?", a: "Yes, I am open to small freelance projects. Send me a message from the Contact page." },
+  { q: "Which technologies do you use?", a: "I build websites with HTML, CSS, JavaScript and React." },
+  { q: "How long does a simple website take?", a: "A simple portfolio or landing page usually takes 3 to 7 days." },
+  { q: "Will my website work on mobile?", a: "Yes. Every website I build is responsive and works on phones, tablets and computers." }
+];
