@@ -43,10 +43,10 @@ const SKILLS = [
 // Footer details: replace the dummy text below with your real details.
 const FOOTER = {
   about: "Web developer who loves building clean, modern and fast websites.",
-  phone: "+91 00000 00000",
-  address: "Your City, India",
+  phone: "+91 88102 06538",
+  address: "Dwarka sec-19, New Delhi, India",
   socials: [
-    { name: "GitHub", url: "https://github.com/your-username" },
+    { name: "GitHub", url: "https://github.com/Vegeta-developer-DBZ" },
     { name: "LinkedIn", url: "https://linkedin.com/in/your-username" },
     { name: "Instagram", url: "https://instagram.com/your-username" },
     { name: "Twitter", url: "https://twitter.com/your-username" }
@@ -56,7 +56,7 @@ const FOOTER = {
 
 const TECH = [
   "HTML5", "CSS3", "JavaScript", "React", "Git", "GitHub",
-  "Responsive Design", "VS Code", "Figma"
+  "Responsive Design", "VS Code", "Figma", "Wix Studio", "Duda", "Wordpress"
 ];
 
 const FAQS = [
