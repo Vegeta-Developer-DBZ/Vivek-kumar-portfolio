@@ -57,7 +57,7 @@
             <div>
               <h3>About <span className="grad">{PROFILE.name}</span></h3>
               {PROFILE.about.map((t, k) => <p key={k}>{t}</p>)}
-              <div className="info"><span>📍 {PROFILE.location}</span><span>✉️ {PROFILE.email}</span></div>
+              <div className="info"><span>📍 {PROFILE.location}</span><a href={"mailto:" + PROFILE.email} style={{ color: "inherit", textDecoration: "none" }}><span>✉️ {PROFILE.email}</span></a></div>
               <a className="btn" style={{ background: "var(--a)", borderColor: "var(--a)", color: "#fff" }} href="#contact">Let's Talk</a>
             </div>
           </div>
@@ -181,8 +181,8 @@
             </div>
             <div>
               <h4>Contact</h4>
-              <p>✉️ {PROFILE.email}</p>
-              <p>📞 {FOOTER.phone}</p>
+              <a href={"mailto:" + PROFILE.email}>✉️ {PROFILE.email}</a>
+              <a href={"tel:" + FOOTER.phone.replace(/\s/g, "")}>📞 {FOOTER.phone}</a>
               <p>📍 {FOOTER.address}</p>
             </div>
             <div>
