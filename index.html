@@ -287,7 +287,10 @@ function CTA() {
           <nav>
              <a href="#home" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", border: "none", margin: 0 }}>
   <img src="logo-3-hexagon-v.svg" alt="Vivek Kumar logo" height="40" />
-  <span className="logo grad">{PROFILE.name}</span>
+  <div style={{ lineHeight: 1.15 }}>
+    <div className="logo grad">{PROFILE.name}</div>
+    <div style={{ fontSize: 11, letterSpacing: 3, fontWeight: 500, color: "#6366f1" }}>WEB DEVELOPER</div>
+  </div>
 </a>
   <button className="burger" onClick={() => setMenu(!menu)} aria-label="Toggle menu">
     {menu ? "✕" : "☰"}
