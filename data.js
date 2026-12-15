@@ -129,4 +129,4 @@ const PACKAGES = [
 // Paste your Formspree link here to receive messages by email. Leave "" for demo mode.
 const FORM_URL = "https://formspree.io/f/mdezzyyl";
 
-const SERVICES = ["WordPress", "Wix Studio", "Duda", "React Website", "Other"];
+const SERVICES = ["WordPress", "Wix Studio", "Duda", "React Website", "HTML/CSS", "Other"];
