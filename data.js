@@ -46,7 +46,7 @@ const SKILLS = [
   { name: "WordPress", icon: "WP", level: 85, note: "Themes, plugins and custom sites" }
 ];
 
-// Footer details: replace the dummy text below with your real details.
+// Footer details
 const FOOTER = {
   about: "Web developer who loves building clean, modern and fast websites.",
   phone: "+91 88102 06538",
@@ -72,6 +72,8 @@ const FAQS = [
   { q: "Will my website work on mobile?", a: "Yes. Every website I build is responsive and works on phones, tablets and computers." }
 ];
 
+
+// This is a Developer Card section of About page
 const ID_CARD = {
   id: "VK-2026-001",
   role: "WEB DEVELOPER",
@@ -84,3 +86,29 @@ const ID_CARD = {
     "Coffee first, code second"
   ]
 };
+
+// This is Package section for Home page
+
+const PACKAGES = [
+  {
+    name: "Starter",
+    tag: "Landing page",
+    price: "₹4,999",
+    popular: false,
+    features: ["1 page website", "Mobile responsive", "Contact form", "3 days delivery"]
+  },
+  {
+    name: "Business",
+    tag: "Best for companies",
+    price: "₹9,999",
+    popular: true,
+    features: ["Up to 5 pages", "WordPress, Wix Studio or Duda", "Basic SEO setup", "Contact form + WhatsApp button", "7 days delivery"]
+  },
+  {
+    name: "Premium",
+    tag: "Fully custom site",
+    price: "₹19,999",
+    popular: false,
+    features: ["Up to 10 pages", "Custom React design", "Smooth animations", "Speed optimization", "14 days delivery"]
+  }
+];
