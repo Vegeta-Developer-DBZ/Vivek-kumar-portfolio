@@ -30,7 +30,21 @@ const PROJECTS = [
   { title: "Weather Dashboard", desc: "Live weather cards for any city.", category: "JavaScript", img: "project-3.jpg", link: "" },
   { title: "Business Website", desc: "Company website built with WordPress.", category: "WordPress", img: "project-4.jpg", link: "" },
   { title: "Restaurant Website", desc: "Menu and booking site made in Wix Studio.", category: "Wix Studio", img: "project-5.jpg", link: "" },
-  { title: "Photo Gallery", desc: "Grid gallery with hover effects.", category: "HTML/CSS", img: "project-6.jpg", link: "" }
+  { title: "Photo Gallery", desc: "Grid gallery with hover effects.", category: "HTML/CSS", img: "project-6.jpg", link: "" },
+  { title: "Fitness App", desc: "Workout tracking app with progress rings.", category: "React", img: "project-7.jpg", link: "" },
+  { title: "Online Bookstore", desc: "Book shop with categories and a cart.", category: "React", img: "project-8.jpg", link: "" },
+  { title: "Finance Dashboard", desc: "Portfolio overview with a live-style chart.", category: "JavaScript", img: "project-9.jpg", link: "" },
+  { title: "Notes App", desc: "Colorful sticky notes you can add and organize.", category: "JavaScript", img: "project-10.jpg", link: "" },
+  { title: "Quiz App", desc: "Multiple-choice quiz with scoring.", category: "JavaScript", img: "project-11.jpg", link: "" },
+  { title: "Developer Portfolio", desc: "Clean personal portfolio for a developer.", category: "HTML/CSS", img: "project-12.jpg", link: "" },
+  { title: "Coffee Shop", desc: "Cozy landing page for a coffee shop.", category: "HTML/CSS", img: "project-13.jpg", link: "" },
+  { title: "Travel Website", desc: "Trip search landing page with a search card.", category: "HTML/CSS", img: "project-14.jpg", link: "" },
+  { title: "Clinic Website", desc: "Doctor website with online appointments.", category: "WordPress", img: "project-15.jpg", link: "" },
+  { title: "Fashion Store", desc: "Clothing store with product cards.", category: "WordPress", img: "project-16.jpg", link: "" },
+  { title: "Online School", desc: "Course website for online learners.", category: "WordPress", img: "project-17.jpg", link: "" },
+  { title: "Salon Website", desc: "Elegant beauty salon with booking.", category: "Wix Studio", img: "project-18.jpg", link: "" },
+  { title: "Creative Agency", desc: "Bold agency website with neon style.", category: "Duda", img: "project-19.jpg", link: "" },
+  { title: "Grocery Delivery", desc: "Fast grocery delivery storefront.", category: "Duda", img: "project-20.jpg", link: "" }
 ];
 
 const SKILLS = [
