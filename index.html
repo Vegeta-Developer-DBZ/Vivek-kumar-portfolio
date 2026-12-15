@@ -90,6 +90,7 @@
           <Featured />
           <Faq />
           <CTA />
+          <Packages />
         </>
       );
     }
@@ -317,6 +318,29 @@ function CTA() {
         </div>
       </div>
       <p className="id-hint">Move your mouse over the card and click to flip it</p>
+    </section>
+  );
+}
+
+    function Packages() {
+  return (
+    <section className="block">
+      <h2 className="title">Choose Your <span className="grad">Package</span></h2>
+      <p className="pk-sub">Simple starting prices for every kind of website.</p>
+      <div className="pk-grid">
+        {PACKAGES.map(p => (
+          <div className={"pk-card reveal" + (p.popular ? " hot" : "")} key={p.name}>
+            {p.popular && <span className="pk-badge">⭐ Most Popular</span>}
+            <h3>{p.name}</h3>
+            <p className="pk-tag">{p.tag}</p>
+            <div className="pk-price grad">{p.price}</div>
+            <ul>
+              {p.features.map(f => <li key={f}>{f}</li>)}
+            </ul>
+            <a className="pk-btn" href="#contact">Get Started</a>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
