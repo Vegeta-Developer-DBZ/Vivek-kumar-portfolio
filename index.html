@@ -257,7 +257,7 @@ function Faq() {
 
 
 
-  function IdCard() {
+function IdCard() {
   const [flip, setFlip] = useState(false);
   const [t, setT] = useState({ x: 0, y: 0, mx: 50, my: 50 });
 
@@ -272,40 +272,50 @@ function Faq() {
   return (
     <section className="block">
       <h2 className="title">My <span className="grad">Developer ID</span></h2>
-      <div className="id-wrap" onMouseMove={move} onMouseLeave={leave} onClick={() => setFlip(!flip)}>
-        <div
-          className="id-card"
-          style={{
-            transform: `rotateX(${t.x}deg) rotateY(${t.y + (flip ? 180 : 0)}deg)`,
-            "--mx": t.mx + "%",
-            "--my": t.my + "%"
-          }}
-        >
-          <div className="id-face id-front">
-            <div className="id-top">
-              <img src="logo-3-hexagon-v.svg" height="34" alt="" />
-              <span>DEVELOPER ID</span>
-            </div>
-            <h3>{PROFILE.name}</h3>
-            <p className="id-role">{ID_CARD.role}</p>
-            <div className="id-chips">
-              {ID_CARD.stack.map(s => <span key={s}>{s}</span>)}
-            </div>
-            <div className="id-status"><i></i>{ID_CARD.status}</div>
-            <div className="id-bar"></div>
-            <small>ID · {ID_CARD.id}</small>
-          </div>
+      <div className="id-stage">
+        {["</>", "{ }", "#", ";", "( )", "=>"].map((s, k) => (
+          <span key={k} className={"id-sym s" + (k + 1)}>{s}</span>
+        ))}
 
-          <div className="id-face id-back">
-            <h4>FUN FACTS</h4>
-            <ul>
-              {ID_CARD.facts.map(f => <li key={f}>{f}</li>)}
-            </ul>
-            <p>✉️ {PROFILE.email}</p>
-            <p>📍 {PROFILE.location}</p>
-            <small>Click to flip back</small>
+        <SideCards items={ID_SIDE.left} side="left" />
+
+        <div className="id-wrap" onMouseMove={move} onMouseLeave={leave} onClick={() => setFlip(!flip)}>
+          <div
+            className="id-card"
+            style={{
+              transform: `rotateX(${t.x}deg) rotateY(${t.y + (flip ? 180 : 0)}deg)`,
+              "--mx": t.mx + "%",
+              "--my": t.my + "%"
+            }}
+          >
+            <div className="id-face id-front">
+              <div className="id-top">
+                <img src="logo-3-hexagon-v.svg" height="34" alt="" />
+                <span>DEVELOPER ID</span>
+              </div>
+              <h3>{PROFILE.name}</h3>
+              <p className="id-role">{ID_CARD.role}</p>
+              <div className="id-chips">
+                {ID_CARD.stack.map(s => <span key={s}>{s}</span>)}
+              </div>
+              <div className="id-status"><i></i>{ID_CARD.status}</div>
+              <div className="id-bar"></div>
+              <small>ID · {ID_CARD.id}</small>
+            </div>
+
+            <div className="id-face id-back">
+              <h4>FUN FACTS</h4>
+              <ul>
+                {ID_CARD.facts.map(f => <li key={f}>{f}</li>)}
+              </ul>
+              <p>✉️ {PROFILE.email}</p>
+              <p>📍 {PROFILE.location}</p>
+              <small>Click to flip back</small>
+            </div>
           </div>
         </div>
+
+        <SideCards items={ID_SIDE.right} side="right" />
       </div>
       <p className="id-hint">Move your mouse over the card and click to flip it</p>
     </section>
@@ -355,6 +365,22 @@ function Faq() {
       <b>💬</b>
       <span>Chat with me</span>
     </a>
+  );
+}
+
+    function SideCards({ items, side }) {
+  return (
+    <div className={"id-side " + side}>
+      {items.map(i => (
+        <div className="id-side-card" key={i.title}>
+          <span className="id-ico">{i.icon}</span>
+          <div>
+            <h5>{i.title}</h5>
+            <p>{i.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
     
