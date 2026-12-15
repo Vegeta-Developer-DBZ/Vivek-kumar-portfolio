@@ -38,8 +38,8 @@ const SKILLS = [
   { name: "React", icon: "Re", level: 75, note: "Components, hooks, state" },
   { name: "Git & GitHub", icon: "Gt", level: 65, note: "Version control, hosting" },
   { name: "Responsive Design", icon: "Rs", level: 85, note: "Looks great on any screen" },
-  { name: "Wix Studio", icon: "Wx", level: 80, note: "Pro websites with Wix Studio" },
-  { name: "Duda", icon: "Du", level: 75, note: "Client-ready sites with Duda" },
+  { name: "Wix Studio", icon: "Wx", level: 85, note: "Pro websites with Wix Studio" },
+  { name: "Duda", icon: "Du", level: 95, note: "Client-ready sites with Duda" },
   { name: "WordPress", icon: "WP", level: 85, note: "Themes, plugins and custom sites" }
 ];
 
