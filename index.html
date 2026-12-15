@@ -346,6 +346,17 @@ function Faq() {
     </section>
   );
 }
+
+  function WhatsAppButton() {
+  const num = FOOTER.phone.replace(/\D/g, "");
+  const text = encodeURIComponent("Hi, I saw your portfolio and I want a website.");
+  return (
+    <a className="wa" href={"https://wa.me/" + num + "?text=" + text} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <b>💬</b>
+      <span>Chat with me</span>
+    </a>
+  );
+}
     
     function App() {
       const getPage = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
@@ -385,7 +396,7 @@ function Faq() {
   </div>
           </nav>
           <main key={page}>{view}</main>
-          <Footer />
+          <Footer /><WhatsAppButton />
         </>
       );
     }
