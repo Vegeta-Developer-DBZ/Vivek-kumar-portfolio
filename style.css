@@ -783,3 +783,121 @@ nav a.logo { border-bottom: none; text-decoration: none; margin-right: 0; }
   text-align: center;
   font-size: .9rem;
 }
+
+
+/* This is Home page Package Section*/
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.pk-sub {
+  margin: -14px 0 40px;
+  text-align: center;
+}
+
+.pk-grid {
+  display: grid;
+  gap: 26px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  align-items: stretch;
+}
+
+.pk-card {
+  position: relative;
+  padding: 36px 26px 30px;
+  text-align: center;
+  background: var(--card);
+  border: 3px solid transparent;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  transition: transform .35s;
+}
+
+.pk-card:hover {
+  transform: translateY(-10px);
+}
+
+.pk-tag {
+  font-size: .9rem;
+}
+
+.pk-price {
+  margin-top: 10px;
+  font-size: 2.6rem;
+  font-weight: 800;
+}
+
+.pk-card ul {
+  margin: 20px 0 26px;
+  list-style: none;
+  text-align: left;
+}
+
+.pk-card li {
+  position: relative;
+  padding: 9px 0 9px 28px;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--line);
+}
+
+.pk-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+  color: var(--b);
+}
+
+.pk-btn {
+  display: block;
+  padding: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--a);
+  border: 2px solid var(--a);
+  border-radius: 30px;
+  transition: .3s;
+}
+
+.pk-btn:hover {
+  color: #fff;
+  background: var(--a);
+}
+
+.pk-card.hot {
+  transform: scale(1.05);
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--angle), #6366f1, #06b6d4, #f472b6, #6366f1) border-box;
+  animation: spin 4s linear infinite;
+}
+
+.pk-card.hot:hover {
+  transform: scale(1.05) translateY(-10px);
+}
+
+.pk-card.hot .pk-btn {
+  color: #fff;
+  background: linear-gradient(90deg, var(--a), var(--b));
+  border-color: transparent;
+}
+
+.pk-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  padding: 4px 16px;
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(90deg, #f472b6, #6366f1);
+  border-radius: 20px;
+  transform: translateX(-50%);
+}
+
+@keyframes spin {
+  to { --angle: 360deg; }
+}
