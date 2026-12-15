@@ -125,3 +125,8 @@ const PACKAGES = [
     features: ["Up to 10 pages", "Custom React design", "Smooth animations", "Speed optimization", "14 days delivery"]
   }
 ];
+
+// Paste your Formspree link here to receive messages by email. Leave "" for demo mode.
+const FORM_URL = "";
+
+const SERVICES = ["WordPress", "Wix Studio", "Duda", "React Website", "Other"];
