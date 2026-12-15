@@ -22,16 +22,15 @@ const STATS = [
   { label: "Happy Clients", value: 10 }
 ];
 
+const PROJECT_FILTERS = ["All", "React", "JavaScript", "HTML/CSS", "WordPress", "Wix Studio", "Duda"];
+
 const PROJECTS = [
-  { title: "Online Store", desc: "Shopping site with product list and cart.", category: "React", img: IMG.project1 },
-  { title: "Task Manager", desc: "To-do app that saves your tasks in the browser.", category: "JavaScript", img: IMG.project2 },
-  { title: "Weather Dashboard", desc: "Live weather cards for any city.", category: "JavaScript", img: IMG.project3 },
-  { title: "Business Landing Page", desc: "Responsive landing page with modern design.", category: "HTML/CSS", img: IMG.project1 },
-  { title: "Quiz App", desc: "Multiple-choice quiz with score tracking.", category: "React", img: IMG.project2 },
-  { title: "Photo Gallery", desc: "Grid gallery with hover effects.", category: "HTML/CSS", img: IMG.project3 },
-  { title: "Business Website", desc: "Company website built with WordPress.", category: "WordPress", img: IMG.project1 },
-  { title: "Restaurant Website", desc: "Menu and booking site made in Wix Studio.", category: "Wix Studio", img: IMG.project2 },
-  { title: "Agency Website", desc: "Fast, responsive agency site built on Duda.", category: "Duda", img: IMG.project3 }
+  { title: "Online Store", desc: "Shopping site with product list and cart.", category: "React", img: "project-1.jpg", link: "" },
+  { title: "Task Manager", desc: "To-do app that saves your tasks in the browser.", category: "JavaScript", img: "project-2.jpg", link: "" },
+  { title: "Weather Dashboard", desc: "Live weather cards for any city.", category: "JavaScript", img: "project-3.jpg", link: "" },
+  { title: "Business Website", desc: "Company website built with WordPress.", category: "WordPress", img: "project-4.jpg", link: "" },
+  { title: "Restaurant Website", desc: "Menu and booking site made in Wix Studio.", category: "Wix Studio", img: "project-5.jpg", link: "" },
+  { title: "Photo Gallery", desc: "Grid gallery with hover effects.", category: "HTML/CSS", img: "project-6.jpg", link: "" }
 ];
 
 const SKILLS = [
