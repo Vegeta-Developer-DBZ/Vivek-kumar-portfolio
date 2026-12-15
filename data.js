@@ -87,6 +87,19 @@ const ID_CARD = {
   ]
 };
 
+const ID_SIDE = {
+  left: [
+    { icon: "💻", title: "Frontend Developer", text: "HTML, CSS, JavaScript, React" },
+    { icon: "🌐", title: "CMS Websites", text: "WordPress, Wix Studio, Duda" },
+    { icon: "🎨", title: "Clean UI Design", text: "Modern, simple, responsive" }
+  ],
+  right: [
+    { icon: "⚡", title: "Fast Delivery", text: "Simple sites in 3 to 7 days" },
+    { icon: "📱", title: "Mobile Friendly", text: "Looks great on every screen" },
+    { icon: "🤝", title: "Friendly Support", text: "Quick replies, clear updates" }
+  ]
+};
+
 // This is Package section for Home page
 
 const PACKAGES = [
