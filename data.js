@@ -28,7 +28,10 @@ const PROJECTS = [
   { title: "Weather Dashboard", desc: "Live weather cards for any city.", category: "JavaScript", img: IMG.project3 },
   { title: "Business Landing Page", desc: "Responsive landing page with modern design.", category: "HTML/CSS", img: IMG.project1 },
   { title: "Quiz App", desc: "Multiple-choice quiz with score tracking.", category: "React", img: IMG.project2 },
-  { title: "Photo Gallery", desc: "Grid gallery with hover effects.", category: "HTML/CSS", img: IMG.project3 }
+  { title: "Photo Gallery", desc: "Grid gallery with hover effects.", category: "HTML/CSS", img: IMG.project3 },
+  { title: "Business Website", desc: "Company website built with WordPress.", category: "WordPress", img: IMG.project1 },
+  { title: "Restaurant Website", desc: "Menu and booking site made in Wix Studio.", category: "Wix Studio", img: IMG.project2 },
+  { title: "Agency Website", desc: "Fast, responsive agency site built on Duda.", category: "Duda", img: IMG.project3 }
 ];
 
 const SKILLS = [
