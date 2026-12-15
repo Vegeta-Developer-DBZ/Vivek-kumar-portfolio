@@ -524,7 +524,16 @@ function IdCard() {
         {n[0].toUpperCase() + n.slice(1)}
       </a>
     ))}
-    <button className="theme" onClick={() => setDark(!dark)}>{dark ? "☀️ Light" : "🌙 Dark"}</button>
+    <button
+  className={"theme switch" + (dark ? " on" : "")}
+  onClick={() => setDark(!dark)}
+  aria-label="Toggle dark mode"
+  title={dark ? "Switch to light mode" : "Switch to dark mode"}
+>
+  <span className="stars"><i></i><i></i><i></i></span>
+  <span className="clouds"><i></i><i></i></span>
+  <span className="knob"></span>
+</button>
   </div>
           </nav>
           <main key={page}>{view}</main>
