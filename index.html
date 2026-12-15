@@ -142,30 +142,119 @@
         </section>
       );
     }
-
+    // COnatct Form 
     function Contact() {
-      const [form, setForm] = useState({ name: "", email: "", message: "" });
-      const [msg, setMsg] = useState({ text: "", ok: false });
-      const change = e => setForm({ ...form, [e.target.name]: e.target.value });
-      const submit = e => {
-        e.preventDefault();
-        if (form.message.trim().length < 10) return setMsg({ text: "Please write at least 10 characters.", ok: false });
-        setMsg({ text: "Thanks " + form.name + "! (Demo only: message not really sent.)", ok: true });
-        setForm({ name: "", email: "", message: "" });
-      };
-      return (
-        <section className="block">
-          <h2 className="title">Contact <span className="grad">Me</span></h2>
-          <form onSubmit={submit} className="reveal">
-            <input name="name" placeholder="Your name" value={form.name} onChange={change} required />
-            <input name="email" type="email" placeholder="Your email" value={form.email} onChange={change} required />
-            <textarea name="message" rows="5" placeholder="Your message" value={form.message} onChange={change} required />
-            <button className="btn" type="submit">Send Message</button>
-            <p className={msg.ok ? "ok" : "error"}>{msg.text}</p>
-          </form>
-        </section>
-      );
+  const [form, setForm] = useState({ name: "", email: "", service: SERVICES[0], message: "" });
+  const [status, setStatus] = useState({ text: "", ok: false });
+  const [sending, setSending] = useState(false);
+
+  const change = e => setForm({ ...form, [e.target.name]: e.target.value });
+
+  const submit = async e => {
+    e.preventDefault();
+    if (form.message.trim().length < 10) {
+      return setStatus({ text: "Please write at least 10 characters.", ok: false });
     }
+    setSending(true);
+    try {
+      if (FORM_URL) {
+        const res = await fetch(FORM_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(form)
+        });
+        if (!res.ok) throw new Error("failed");
+      }
+      setStatus({
+        text: FORM_URL
+          ? "Thanks " + form.name + "! Your message was sent. I will reply within 24 hours."
+          : "Thanks " + form.name + "! (Demo mode: add your Formspree link in data.js to receive messages.)",
+        ok: true
+      });
+      setForm({ name: "", email: "", service: SERVICES[0], message: "" });
+    } catch (err) {
+      setStatus({ text: "Something went wrong. Please email me directly.", ok: false });
+    }
+    setSending(false);
+  };
+
+  return (
+    <section className="block">
+      <div className="ct-head">
+        <small>CONTACT</small>
+        <h2>Let's Work <span className="grad">Together</span></h2>
+        <p>Tell me about your project and I'll reply with a free quote.</p>
+      </div>
+
+      <div className="ct-wrap reveal">
+        <div className="ct-info">
+          <h3>Contact Information</h3>
+          <p>Fill the form or reach me directly. I read every message.</p>
+
+          <a className="ct-row" href={"mailto:" + PROFILE.email}>
+            <span className="ct-ic">✉️</span>
+            <div><small>EMAIL</small><b>{PROFILE.email}</b></div>
+          </a>
+          <a className="ct-row" href={"tel:" + FOOTER.phone.replace(/\s/g, "")}>
+            <span className="ct-ic">📞</span>
+            <div><small>PHONE</small><b>{FOOTER.phone}</b></div>
+          </a>
+          <div className="ct-row">
+            <span className="ct-ic">📍</span>
+            <div><small>LOCATION</small><b>{FOOTER.address}</b></div>
+          </div>
+
+          <div className="ct-soc">
+            {FOOTER.socials.map(s => (
+              <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" title={s.name}>{s.name.slice(0, 2)}</a>
+            ))}
+          </div>
+          <div className="ct-badge"><i></i>Available for new projects</div>
+        </div>
+
+        <form className="ct-form" onSubmit={submit}>
+          <h3>Send a Message</h3>
+          <p>I usually reply within 24 hours.</p>
+
+          <div className="ct-two">
+            <div>
+              <label>Your Name</label>
+              <div className="ct-field">
+                <span>👤</span>
+                <input name="name" placeholder="Vivek Kumar" value={form.name} onChange={change} required />
+              </div>
+            </div>
+            <div>
+              <label>Your Email</label>
+              <div className="ct-field">
+                <span>✉️</span>
+                <input name="email" type="email" placeholder="you@example.com" value={form.email} onChange={change} required />
+              </div>
+            </div>
+          </div>
+
+          <label>What do you need?</label>
+          <div className="ct-chips">
+            {SERVICES.map(s => (
+              <button type="button" key={s} className={form.service === s ? "sel" : ""} onClick={() => setForm({ ...form, service: s })}>{s}</button>
+            ))}
+          </div>
+
+          <label>Your Message</label>
+          <div className="ct-field ta">
+            <span>💬</span>
+            <textarea name="message" placeholder="Tell me about your project..." value={form.message} onChange={change} required />
+          </div>
+
+          <button className="ct-send" type="submit" disabled={sending}>{sending ? "Sending..." : "Send Message →"}</button>
+          <p className={"ct-note " + (status.text ? (status.ok ? "ok" : "error") : "")}>
+            {status.text || "🔒 Your details are safe. No spam, ever."}
+          </p>
+        </form>
+      </div>
+    </section>
+  );
+}
 
     // Footer (details come from FOOTER and PROFILE in data.js)
     function Footer() {
