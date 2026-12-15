@@ -71,3 +71,16 @@ const FAQS = [
   { q: "How long does a simple website take?", a: "A simple portfolio or landing page usually takes 3 to 7 days." },
   { q: "Will my website work on mobile?", a: "Yes. Every website I build is responsive and works on phones, tablets and computers." }
 ];
+
+const ID_CARD = {
+  id: "VK-2026-001",
+  role: "WEB DEVELOPER",
+  status: "Open to work",
+  stack: ["HTML", "CSS", "JavaScript", "React", "WordPress"],
+  facts: [
+    "Loves clean and simple design",
+    "Always learning something new",
+    "Builds sites with WordPress, Wix Studio and Duda",
+    "Coffee first, code second"
+  ]
+};
