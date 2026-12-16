@@ -299,7 +299,8 @@ function Projects() {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</span>
-            <a href="#home">Back to top ↑</a>
+            <a href="#" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</a>
+</parameter>
           </div>
         </footer>
       );
