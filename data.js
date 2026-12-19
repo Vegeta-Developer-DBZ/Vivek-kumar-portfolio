@@ -25,6 +25,7 @@ const STATS = [
 const PROJECT_FILTERS = ["All", "React", "JavaScript", "HTML/CSS", "WordPress", "Wix Studio", "Duda"];
 
 const PROJECTS = [
+  { title: "FitZone Gym", desc: "Gym website with a class timetable, pricing and a free trial form.", category: "HTML/CSS", img: "gym.jpg", link: "https://vegeta-developer-dbz.github.io/Fitzone/" },
   { title: "Online Store", desc: "Shopping site with product list and cart.", category: "React", img: "project-1.jpg", link: "" },
   { title: "Task Manager", desc: "To-do app that saves your tasks in the browser.", category: "JavaScript", img: "project-2.jpg", link: "" },
   { title: "Weather Dashboard", desc: "Live weather cards for any city.", category: "JavaScript", img: "project-3.jpg", link: "" },
