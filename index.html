@@ -324,16 +324,20 @@ function Featured() {
     <section className="block">
       <h2 className="title">Featured <span className="grad">Projects</span></h2>
       <div className="grid">
-        {PROJECTS.slice(0, 3).map(p => (
-          <div className="card reveal" key={p.title}>
-            <div className="pic"><img src={p.img} alt={p.title} /></div>
-            <div className="body">
-              <h3>{p.title}</h3>
-              <p>{p.desc}</p>
-              <span className="tag">{p.category}</span>
-            </div>
-          </div>
-        ))}
+        {PROJECTS.slice(0, 3).map(p => {
+          const Tag = p.link ? "a" : "div";
+          const extra = p.link ? { href: p.link, target: "_blank", rel: "noopener noreferrer" } : {};
+          return (
+            <Tag className="card reveal" key={p.title} {...extra} style={{ display: "block", color: "inherit", textDecoration: "none" }}>
+              <div className="pic"><img src={p.img} alt={p.title} /></div>
+              <div className="body">
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+                <span className="tag">{p.category}</span>
+              </div>
+            </Tag>
+          );
+        })}
       </div>
       <div style={{ textAlign: "center" }}>
         <a className="btn" style={{ background: "var(--a)", borderColor: "var(--a)", color: "#fff", margin: "30px 0 0" }} href="#projects">See All Projects</a>
