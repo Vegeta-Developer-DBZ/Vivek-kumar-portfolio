@@ -26,6 +26,8 @@ const PROJECT_FILTERS = ["All", "React", "JavaScript", "HTML/CSS", "WordPress", 
 
 const PROJECTS = [
   { title: "FitZone Gym", desc: "Gym website with a class timetable, pricing and a free trial form.", category: "HTML/CSS", img: "gym.png", link: "https://vegeta-developer-dbz.github.io/Fitzone/" },
+  { title: "Brew-Bean Cafe", desc: "Small-batch coffee, warm pastries and a cozy corner to relax. Come for the coffee, stay for the conversation.", category: "HTML/CSS", img: "cafe.png", link: "https://vegeta-developer-dbz.github.io/Brew-Bean/" },
+  { title: "SimleCare Dental Clinic", desc: "Painless treatments, modern equipment and friendly doctors for the whole family.", category: "HTML/CSS", img: "smilecare.png", link: "https://vegeta-developer-dbz.github.io/Smilecare/" },
   { title: "Online Store", desc: "Shopping site with product list and cart.", category: "React", img: "project-1.jpg", link: "" },
   { title: "Task Manager", desc: "To-do app that saves your tasks in the browser.", category: "JavaScript", img: "project-2.jpg", link: "" },
   { title: "Weather Dashboard", desc: "Live weather cards for any city.", category: "JavaScript", img: "project-3.jpg", link: "" },
