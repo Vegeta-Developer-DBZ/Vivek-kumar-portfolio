@@ -616,7 +616,7 @@ function Skills() {
         document.body.classList.toggle("dark", dark);
         localStorage.setItem("dark", dark ? "1" : "0");
       }, [dark]);
-      const view = { home: <Home />, about: <About />, projects: <Projects />, skills: <Skills />, contact: <Contact /> }[page];
+      const view = { home: <Home />, about: <About />, projects: <Projects />, skills: <><Skills /><PlatformPicker /></>, contact: <Contact /> }[page];
       return (
         <>
           <nav>
