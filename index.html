@@ -557,6 +557,50 @@ function Skills() {
     </section>
   );
 }
+
+
+    function PlatformPicker() {
+  const [g, setG] = useState(0);
+  const goal = PICKER_GOALS[g];
+
+  return (
+    <section className="block">
+      <h2 className="title">Which Platform Fits <span className="grad">Your Project?</span></h2>
+      <p className="pp-sub">Pick what you want to build and see what I would recommend.</p>
+
+      <div className="pp-goals">
+        {PICKER_GOALS.map((x, i) => (
+          <button key={x.label} className={g === i ? "on" : ""} onClick={() => setG(i)}>
+            <span>{x.icon}</span>{x.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="pp-grid">
+        {Object.keys(PLATFORMS).map(name => {
+          const p = PLATFORMS[name];
+          const best = goal.best === name;
+          return (
+            <div className={"pp-card" + (best ? " best" : "")} key={name}>
+              {best && <span className="pp-badge">⭐ Best match</span>}
+              <div className="pp-ico">{p.icon}</div>
+              <h3>{name}</h3>
+              <p className="pp-tag">{p.tagline}</p>
+              <ul>
+                {p.points.map(t => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="pp-why" key={g}>
+        <p>For your <b>{goal.label.toLowerCase()}</b>, I usually recommend <b className="grad">{goal.best}</b>. {goal.why}</p>
+        <a className="pp-btn" href="#contact">Talk to me about it</a>
+      </div>
+    </section>
+  );
+}
     
     function App() {
       const getPage = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
