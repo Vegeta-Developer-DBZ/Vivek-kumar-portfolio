@@ -138,27 +138,7 @@ function Projects() {
     </section>
   );
 }
-    // Skills with animated hover effect
-    function Skills() {
-      const [go, setGo] = useState(false);
-      useEffect(() => { const t = setTimeout(() => setGo(true), 150); return () => clearTimeout(t); }, []);
-      return (
-        <section className="block">
-          <h2 className="title">My <span className="grad">Skills</span></h2>
-          <div className="grid">
-            {SKILLS.map(s => (
-              <div className="skill reveal" key={s.name}>
-                <div className="icon">{s.icon}</div>
-                <h3>{s.name}</h3>
-                <p>{s.note}</p>
-                <div className="bar"><div style={{ width: go ? s.level + "%" : 0 }}></div></div>
-                <p style={{ textAlign: "right", fontSize: ".85rem" }}>{s.level}%</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      );
-    }
+
     // COnatct Form 
     function Contact() {
   const [form, setForm] = useState({ name: "", email: "", service: SERVICES[0], message: "" });
@@ -491,6 +471,90 @@ function IdCard() {
         </div>
       ))}
     </div>
+  );
+}
+
+    function Meter({ name, level }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    let c = 0;
+    const t = setInterval(() => {
+      c += 2;
+      if (c >= level) { c = level; clearInterval(t); }
+      setN(c);
+    }, 18);
+    return () => clearInterval(t);
+  }, [level]);
+  return (
+    <>
+      <div className="sk-top"><b>{name}</b><span>{n}%</span></div>
+      <div className="sk-bar"><div style={{ width: n + "%" }}></div></div>
+    </>
+  );
+}
+
+function Skills() {
+  const [tab, setTab] = useState(0);
+  const [hot, setHot] = useState("");
+  const group = SKILL_GROUPS[tab];
+  const all = SKILL_GROUPS.flatMap(g => g.skills);
+  const rings = [0, 1, 2].map(r => all.filter((_, i) => i % 3 === r));
+  const radius = [72, 118, 164];
+
+  return (
+    <section className="block">
+      <h2 className="title">My <span className="grad">Skills</span></h2>
+
+      <div className="sk-wrap">
+        <div className="sk-orbit">
+          <div className="sk-core"><img src="logo-3-hexagon-v.svg" alt="" /></div>
+          {rings.map((ring, r) => (
+            <div className={"sk-ring r" + (r + 1)} key={r} style={{ "--rr": radius[r] + "px" }}>
+              {ring.map((s, i) => (
+                <div
+                  className={"sk-chip" + (hot === s.name ? " hot" : "")}
+                  key={s.name}
+                  style={{ "--ang": (360 / ring.length) * i + "deg", "--rad": radius[r] + "px" }}
+                >
+                  <span title={s.name}>{s.icon}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div className="sk-panel">
+          <div className="sk-tabs">
+            {SKILL_GROUPS.map((g, i) => (
+              <button key={g.name} className={tab === i ? "on" : ""} onClick={() => setTab(i)}>{g.name}</button>
+            ))}
+          </div>
+
+          <div className="sk-list" key={tab}>
+            {group.skills.map((s, i) => (
+              <div
+                className="sk-row"
+                key={s.name}
+                style={{ animationDelay: i * 0.08 + "s" }}
+                onMouseEnter={() => setHot(s.name)}
+                onMouseLeave={() => setHot("")}
+              >
+                <div className="sk-ico">{s.icon}</div>
+                <div className="sk-info">
+                  <Meter name={s.name} level={s.level} />
+                  <p>{s.note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="sk-learn">
+        <span>Currently learning</span>
+        {SKILL_LEARNING.map(l => <em key={l}><i></i>{l}</em>)}
+      </div>
+    </section>
   );
 }
     
