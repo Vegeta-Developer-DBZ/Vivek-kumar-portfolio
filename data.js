@@ -179,3 +179,18 @@ const SKILL_GROUPS = [
 ];
 
 const SKILL_LEARNING = ["Next.js", "Node.js", "UI Animation"];
+
+
+const PLATFORMS = {
+  "WordPress": { icon: "WP", tagline: "Most flexible and powerful", points: ["Thousands of plugins and themes", "Best for blogs and big content sites", "You own and control everything"] },
+  "Wix Studio": { icon: "Wx", tagline: "Beautiful design, all in one", points: ["Hosting and security included", "Great visual design control", "Easy for you to edit later"] },
+  "Duda": { icon: "Du", tagline: "Fast, mobile-first business sites", points: ["Built for quick client websites", "Strong mobile performance", "Simple editor for clients"] }
+};
+
+const PICKER_GOALS = [
+  { icon: "🏪", label: "Small business", best: "Duda", why: "Business sites need to launch fast, look great on phones and be easy for you to edit." },
+  { icon: "📝", label: "Blog or news site", best: "WordPress", why: "It is built for publishing, with strong tools for posts, categories and search." },
+  { icon: "🛒", label: "Online store", best: "WordPress", why: "With WooCommerce you get full control over products, payments and shipping." },
+  { icon: "🎨", label: "Creative portfolio", best: "Wix Studio", why: "It gives you free design control for animated, eye-catching layouts." },
+  { icon: "🤝", label: "Agency or client work", best: "Duda", why: "It is made for agencies: quick builds, client editing and many sites in one place." }
+];
