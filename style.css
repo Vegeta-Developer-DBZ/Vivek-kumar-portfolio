@@ -2009,3 +2009,160 @@ body.dark {
     zoom: .66;
   }
 }
+
+
+.pp-sub {
+  margin: -14px 0 26px;
+  text-align: center;
+}
+
+.pp-goals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.pp-goals button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.pp-goals button:hover {
+  border-color: var(--a);
+  transform: translateY(-3px);
+}
+
+.pp-goals button.on {
+  color: #fff;
+  background: linear-gradient(90deg, var(--a), var(--b));
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(99, 102, 241, .35);
+}
+
+.pp-grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.pp-card {
+  position: relative;
+  padding: 30px 22px 24px;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  opacity: .55;
+  transform: scale(.96);
+  transition: .45s;
+}
+
+.pp-card.best {
+  opacity: 1;
+  transform: scale(1.04);
+  border-color: var(--a);
+  box-shadow: 0 0 0 5px rgba(99, 102, 241, .12), 0 20px 44px rgba(99, 102, 241, .3);
+}
+
+.pp-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  padding: 3px 14px;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(90deg, #f472b6, var(--a));
+  border-radius: 20px;
+  transform: translateX(-50%);
+}
+
+.pp-ico {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--a), var(--b));
+  border-radius: 16px;
+}
+
+.pp-tag {
+  font-size: .9rem;
+}
+
+.pp-card ul {
+  margin: 14px 0 0;
+  list-style: none;
+  text-align: left;
+}
+
+.pp-card li {
+  position: relative;
+  padding: 6px 0 6px 24px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.pp-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+  color: var(--b);
+}
+
+.pp-why {
+  max-width: 700px;
+  margin: 34px auto 0;
+  padding: 22px 26px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  animation: ppin .5s both;
+}
+
+@keyframes ppin {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.pp-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 11px 28px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(90deg, var(--a), var(--b));
+  border-radius: 30px;
+  transition: .3s;
+}
+
+.pp-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(99, 102, 241, .4);
+}
+
+@media (max-width: 700px) {
+  .pp-card.best {
+    transform: none;
+  }
+}
