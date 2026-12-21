@@ -146,3 +146,36 @@ const PACKAGES = [
 const FORM_URL = "https://formspree.io/f/mdezzyyl";
 
 const SERVICES = ["WordPress", "Wix Studio", "Duda", "React Website", "HTML/CSS", "Other"];
+
+
+
+const SKILL_GROUPS = [
+  {
+    name: "Frontend",
+    skills: [
+      { name: "HTML", icon: "H5", level: 90, note: "Semantic, accessible pages" },
+      { name: "CSS", icon: "C3", level: 85, note: "Flexbox, grid, animations" },
+      { name: "JavaScript", icon: "JS", level: 80, note: "DOM, events, async code" },
+      { name: "React", icon: "Re", level: 75, note: "Components, hooks, state" },
+      { name: "Responsive Design", icon: "Rs", level: 85, note: "Looks great on any screen" }
+    ]
+  },
+  {
+    name: "Platforms",
+    skills: [
+      { name: "WordPress", icon: "WP", level: 85, note: "Themes, plugins and custom sites" },
+      { name: "Wix Studio", icon: "Wx", level: 80, note: "Pro websites with Wix Studio" },
+      { name: "Duda", icon: "Du", level: 75, note: "Client-ready sites with Duda" }
+    ]
+  },
+  {
+    name: "Tools",
+    skills: [
+      { name: "Git & GitHub", icon: "Gt", level: 65, note: "Version control and hosting" },
+      { name: "VS Code", icon: "VS", level: 85, note: "Fast, clean daily workflow" },
+      { name: "Figma", icon: "Fg", level: 60, note: "Layouts and design ideas" }
+    ]
+  }
+];
+
+const SKILL_LEARNING = ["Next.js", "Node.js", "UI Animation"];
