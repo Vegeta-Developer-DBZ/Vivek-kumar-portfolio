@@ -259,7 +259,17 @@ function Projects() {
         <footer className="site-footer">
           <div className="footer-grid">
             <div>
-              <h4 className="grad">{PROFILE.name}</h4>
+              <a
+                href="#home"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", border: "none", margin: "0 0 12px" }}
+              >
+                <img src="logo-3-hexagon-v.svg" alt="Vivek Kumar logo" height="40" />
+                <div style={{ lineHeight: 1.15 }}>
+                  <div className="logo grad">{PROFILE.name}</div>
+                  <div style={{ fontSize: 11, letterSpacing: 3, fontWeight: 500, color: "#6366f1" }}>WEB DEVELOPER</div>
+                </div>
+              </a>
               <p>{FOOTER.about}</p>
             </div>
             <div>
